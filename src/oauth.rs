@@ -15,7 +15,7 @@ use crate::credentials::Credentials;
 
 const AUTHORIZE_URL: &str = "https://x.com/i/oauth2/authorize";
 const TOKEN_URL: &str = "https://api.x.com/2/oauth2/token";
-const SCOPES: &str = "users.read follows.read follows.write offline.access";
+const SCOPES: &str = "tweet.read users.read follows.read follows.write offline.access";
 
 #[derive(Debug, Deserialize)]
 pub struct TokenResponse {
@@ -331,6 +331,7 @@ mod tests {
             Some("S256")
         );
         let scope = params.get("scope").unwrap();
+        assert!(scope.contains("tweet.read"));
         assert!(scope.contains("users.read"));
         assert!(scope.contains("follows.read"));
         assert!(scope.contains("follows.write"));
